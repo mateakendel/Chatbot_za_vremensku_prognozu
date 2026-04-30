@@ -1,0 +1,88 @@
+version: "3.1"
+
+stories:
+
+- story: simple weather with location
+  steps:
+    - intent: ask_current_weather
+      entities:
+        - location: Berlin
+    - slot_was_set:
+        - location: Berlin
+    - action: action_get_weather
+    - action: utter_ask_more
+
+
+- story: weather without location
+  steps:
+    - intent: ask_current_weather
+    - action: utter_ask_location
+    - intent: provide_location
+      entities:
+        - location: Paris
+    - slot_was_set:
+        - location: Paris
+    - action: action_get_weather
+
+
+- story: weather with follow-up
+  steps:
+    - intent: ask_current_weather
+      entities:
+        - location: London
+    - slot_was_set:
+        - location: London
+    - action: action_get_weather
+    - action: utter_ask_more
+    - intent: affirm
+    - intent: ask_forecast
+    - action: action_get_forecast
+
+
+- story: clothing branch
+  steps:
+    - intent: ask_current_weather
+      entities:
+        - location: Zagreb
+    - slot_was_set:
+        - location: Zagreb
+    - action: action_get_weather
+    - intent: ask_clothing
+    - action: action_clothing_advice
+
+
+- story: direct clothing
+  steps:
+    - intent: ask_clothing
+      entities:
+        - location: Vienna
+    - slot_was_set:
+        - location: Vienna
+    - action: action_clothing_advice
+
+
+- story: direct forecast
+  steps:
+    - intent: ask_forecast
+      entities:
+        - location: Munich
+    - slot_was_set:
+        - location: Munich
+    - action: action_get_forecast
+
+- story: rain check
+  steps:
+    - intent: ask_rain
+    - action: action_check_rain
+
+- story: rain without location
+  steps:
+    - intent: ask_rain
+    - action: utter_ask_location
+    - intent: provide_location
+      entities:
+        - location: Rome
+    - slot_was_set:
+        - location: Rome
+    - action: action_check_rain
+

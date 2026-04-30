@@ -1,0 +1,85 @@
+version: "3.1"
+
+nlu:
+
+- intent: greet
+  examples: |
+    - hi
+    - hello
+    - hey
+    - good morning
+    - good evening
+    - hello there
+    - hi bot
+    - hey assistant
+
+- intent: goodbye
+  examples: |
+    - bye
+    - goodbye
+    - see you later
+    - talk to you later
+    - thanks bye
+
+- intent: ask_current_weather
+  examples: |
+    - what is the weather in [Berlin](location)
+    - how is the weather in [Paris](location)
+    - tell me the weather in [London](location)
+    - what's the temperature in [Zagreb](location)
+    - weather in [New York](location)
+    - current weather [Vienna](location)
+    - how cold is it in [Oslo](location)
+
+- intent: ask_forecast
+  examples: |
+    - what is the forecast for [Berlin](location)
+    - weather forecast in [Paris](location)
+    - forecast in [London](location)
+    - forecast in [Zagreb](location)
+
+- intent: ask_clothing
+  examples: |
+    - what should I wear in [Berlin](location)
+    - clothing advice for [Paris](location)
+    - do I need a jacket in [London](location)
+    - what to wear in [Rome](location)
+    - should I bring an umbrella in [Zagreb](location)
+
+- intent: provide_location
+  examples: |
+    - in [Berlin](location)
+    - for [Paris](location)
+    - [London](location)
+    - it's [Zagreb](location)
+    - I am in [Vienna](location)
+
+- intent: affirm
+  examples: |
+    - yes
+    - sure
+    - of course
+    - yeah
+    - why not
+
+- intent: deny
+  examples: |
+    - no
+    - not really
+    - no thanks
+    - maybe later
+
+- intent: ask_rain
+  examples: |
+    - will it rain
+    - will it rain in [Rome](location)
+    - is it going to rain
+    - is it going to rain in [Oslo](location)
+    - do I need an umbrella
+    - do I need an umbrella in [Rome](location)
+
+- intent: bot_challenge
+  examples: |
+    - are you a bot
+    - are you human
+    - am I talking to a bot
